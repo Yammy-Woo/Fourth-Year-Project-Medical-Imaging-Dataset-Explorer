@@ -9,12 +9,12 @@
 
 |                     |                   |
 |---------------------|-------------------|
-|Project Title:       | xxxxxx            |
-|Student 1 Name:      | xxxxxx            |
+|Project Title:       | Medical Imaging Dataset Explorer Web Application |
+|Student 1 Name:      | Zara Purewal |
 |Student 1 ID:        | xxxxxx            |
-|Student 2 Name:      | xxxxxx            |
-|Student 2 ID:        | xxxxxx            |
-|Project Supervisor:  | xxxxxx            |
+|Student 2 Name:      | Ho Yan Woo |
+|Student 2 ID:        | 20110804 |
+|Project Supervisor:  | Alessandra Mileo |
 
 > Ensure that the Supervisor formally agrees to supervise your project; this is only recognised once the
 > Supervisor assigns herself/himself via the project Dashboard.
@@ -35,29 +35,77 @@
 
 > Describe the general area covered by the project.
 
+This proposal presents a project to develop a Medical Imaging Query Application focused on enhancing the exploration, retrieval, and viewing of medical imaging datasets, specifically in NIfTI (.nii) and DICOM formats. These formats are widely used in healthcare and medical research for storing and sharing imaging data, such as MRI and CT scans. The proposed application will provide an efficient, secure, and user-friendly platform for healthcare professionals and researchers to search for and access imaging data based on various metadata filters.
+
 ### Outline
 
 > Outline the proposed project.
+
+The Medical Imaging Query Application will be a web-based tool designed to offer seamless access to medical imaging datasets through an intuitive search interface. The application will enable users to:
+
+- Filter and Search Metadata: Users will be able to input various search parameters to filter imaging data by specific criteria, such as patient demographics, scan type, date, or imaging modality.
+
+- Retrieve and View Medical Images: Users can view retrieved images directly in the application, as well as access associated metadata that includes scan details and other technical information.
+
+- Access NIfTI and DICOM Formats: The application will support both NIfTI and DICOM formats, ensuring compatibility with widely-used standards in the medical field.
+
 
 ### Background
 
 > Where did the ideas come from?
 
+The concept for this project arose from the growing demand within the healthcare and research sectors for tools that allow efficient and secure access to medical imaging data. Currently, researchers and healthcare professionals often face challenges in locating specific images from large datasets due to limited metadata filtering options and varying data formats. By providing a centralized, web-based platform to query NIfTI and DICOM images, this application will address these challenges, enabling users to access imaging data more effectively.
+
 ### Achievements
 
 > What functions will the project provide? Who will the users be?
+
+The Medical Imaging Query Application will offer the following core functions:
+
+- Search and Filtering Capabilities: An advanced search form that enables users to filter images based on metadata, including patient information, scan parameters, and more.
+
+- Image Viewing: Integrated image viewer that allows users to view NIfTI and DICOM images within the application, eliminating the need for external viewers.
+
+- Metadata Access: Users will be able to access detailed metadata for each image, including relevant clinical and technical information.
+
+Our target users are:
+
+- Healthcare Professionals: Physicians, radiologists, and other medical staff who need access to imaging data for clinical decision-making.
+- Researchers: Medical researchers and data scientists who require access to imaging data for research and analysis.
+- Medical Educators: Educators and students within the medical field who need reference imaging data for learning and training purposes.
 
 ### Justification
 
 > Why/when/where/how will it be useful?
 
+The Medical Imaging Query Application will be valuable in various scenarios:
+
+Why: Healthcare professionals and researchers require fast, reliable access to specific medical imaging data to make timely clinical decisions and conduct research. Current methods can be time-consuming and inefficient, especially when large datasets are involved.
+
+When: The application will be useful during clinical consultations, research data retrieval, and educational scenarios where quick and accurate access to specific imaging data is necessary.
+
+Where: The application will serve hospitals, research institutions, and educational facilities, where medical imaging data is often used but not always easily accessible.
+
+How: By providing a web-based platform, the application will make it possible for users to access imaging data remotely, on-demand, and with ease. Its intuitive design and metadata-based search capabilities will reduce time spent searching for relevant images, ultimately enhancing productivity and supporting better outcomes in clinical and research contexts.
+
 ### Programming language(s)
 
 > List the proposed language(s) to be used.
+- JavaScript
+- TypeScript
+- Python
+
 
 ### Programming tools / Tech stack
 
 > Describe the compiler, database, web server, etc., and any other software tools you plan to use.
+
+Medical Imaging:
+- OHIF Viewer
+
+Software Development:
+- Node.js
+- Django
 
 ### Hardware
 
