@@ -11,7 +11,7 @@
 |---------------------|-------------------|
 |Project Title:       | Medical Imaging Dataset Explorer Web Application |
 |Student 1 Name:      | Zara Purewal |
-|Student 1 ID:        | xxxxxx            |
+|Student 1 ID:        | 21404176 |
 |Student 2 Name:      | Ho Yan Woo |
 |Student 2 ID:        | 20110804 |
 |Project Supervisor:  | Alessandra Mileo |
@@ -41,7 +41,7 @@ This proposal presents a project to develop a Medical Imaging Query Application 
 
 > Outline the proposed project.
 
-The Medical Imaging Query Application is a web-based tool designed to provide seamless access to medical imaging datasets through an intuitive search interface. Users can filter and search for imaging data by specific criteria, such as patient demographics, scan type, date, or imaging modality. Additionally, the application offers data analysis features, allowing users to retrieve relevant information about the dataset, including the number of images, resolution ranges, and labeling details, as well as enabling report generation. Users can also view retrieved medical images directly within the application, alongside associated metadata, and it supports both NIfTI and DICOM formats for broad compatibility with medical standards.
+The Medical Imaging Query Application is a web-based tool designed to provide seamless access to medical imaging datasets through an intuitive search interface. Users can filter and search for imaging data by specific criteria, such as patient demographics, scan type, date, or imaging modality. Additionally, the application offers data analysis features, allowing users to retrieve relevant information about the dataset, including the number of images, resolution ranges, and labeling details, as well as enabling web form and report generation. Users can also view retrieved medical images directly within the application, alongside associated metadata, and it supports both NIfTI and DICOM formats for broad compatibility with medical standards.
 
 ### Background
 
@@ -61,7 +61,7 @@ The Medical Imaging Query Application will offer the following core functions:
 
 - Accessibility: Enable dataset queries through both API and web interfaces, allowing users to access and query medical imaging data without the need to download the entire dataset.
 
-- Data Analysis: Users can retrieve information about that dataset that are relevant for data analysis, such as number of images, resolution ranges, type of labels, type of classes per type of labels. The application will also enable report generation based on the dataset.
+- Data Analysis: Users can retrieve information about that dataset that are relevant for data analysis, such as number of images, resolution ranges, type of labels, type of classes per type of labels. The application will also enable web form and report generation based on the dataset.
 
 Our target users are:
 
