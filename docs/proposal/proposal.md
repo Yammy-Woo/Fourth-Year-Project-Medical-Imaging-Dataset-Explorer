@@ -90,7 +90,6 @@ How: By providing a web-based platform, the application will make it possible fo
 - TypeScript
 - Python
 
-
 ### Programming tools / Tech stack
 
 > Describe the compiler, database, web server, etc., and any other software tools you plan to use.
@@ -102,7 +101,7 @@ DICOM server:
 - Orthanc
 
 Software Development:
-- Node.js
+- React
 - Django
 
 ### Hardware
@@ -112,6 +111,11 @@ Software Development:
 ### Learning Challenges
 
 > List the main new things (technologies, languages, tools, etc) that you will have to learn.
+
+- Medical Imaging
+- User Testing
+- UI/UX Design
+- OHIF Viewer
 
 ### Breakdown of work
 
