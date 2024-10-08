@@ -41,14 +41,7 @@ This proposal presents a project to develop a Medical Imaging Query Application 
 
 > Outline the proposed project.
 
-The Medical Imaging Query Application will be a web-based tool designed to offer seamless access to medical imaging datasets through an intuitive search interface. The application will enable users to:
-
-- Filter and Search: Users will be able to input various search parameters to filter imaging data by specific criteria, such as patient demographics, scan type, date, or imaging modality.
-
-- Data Analysis: Users can retrieve information about that dataset that are relevant for data analysis, such as number of images, resolution ranges, type of labels, type of classes per type of labels. The application will also enable report generation based on the dataset.
-
-- Retrieve and View Medical Images: Users can view retrieved images directly in the application, as well as access associated metadata that includes scan details and other technical information. The application will support both NIfTI and DICOM formats, ensuring compatibility with widely-used standards in the medical field.
-
+The Medical Imaging Query Application is a web-based tool designed to provide seamless access to medical imaging datasets through an intuitive search interface. Users can filter and search for imaging data by specific criteria, such as patient demographics, scan type, date, or imaging modality. Additionally, the application offers data analysis features, allowing users to retrieve relevant information about the dataset, including the number of images, resolution ranges, and labeling details, as well as enabling report generation. Users can also view retrieved medical images directly within the application, alongside associated metadata, and it supports both NIfTI and DICOM formats for broad compatibility with medical standards.
 
 ### Background
 
@@ -66,7 +59,9 @@ The Medical Imaging Query Application will offer the following core functions:
 
 - Image Viewing: Integrated image viewer that allows users to view NIfTI and DICOM images within the application, eliminating the need for external viewers.
 
-- Accessibility: Enable dataset query through api and webinterface, without the need to download the dataset itself.
+- Accessibility: Enable dataset queries through both API and web interfaces, allowing users to access and query medical imaging data without the need to download the entire dataset.
+
+- Data Analysis: Users can retrieve information about that dataset that are relevant for data analysis, such as number of images, resolution ranges, type of labels, type of classes per type of labels. The application will also enable report generation based on the dataset.
 
 Our target users are:
 
@@ -133,14 +128,4 @@ Software Development:
 #### Student 2
 
 > *Student 2 should complete this section.*
-
-## Example
-
-> Example: Here's how you can include images in markdown documents...
-
-<!-- Basically, just use HTML! -->
-
-<p align="center">
-  <img src="./res/cat.png" width="300px">
-</p>
 
