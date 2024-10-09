@@ -112,9 +112,9 @@ Software Development:
 
 > List the main new things (technologies, languages, tools, etc) that you will have to learn.
 
-- Medical Imaging
+- Medical Imaging (Handling imaging data stored in DICOM and NIfTI format)
 - User Testing
-- UI/UX Design
+- UI/UX Design of a dataset explorer
 - OHIF Viewer
 
 ### Breakdown of work
