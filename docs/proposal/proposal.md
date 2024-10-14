@@ -35,7 +35,7 @@
 
 > Describe the general area covered by the project.
 
-This proposal presents a project to develop a Medical Imaging Query Application focused on enhancing the exploration, retrieval, and viewing of medical imaging datasets, specifically in NIfTI (.nii) and DICOM formats. These formats are widely used in healthcare and medical research for storing and sharing imaging data, such as MRI and CT scans. The proposed application will provide an efficient, secure, and user-friendly platform for healthcare professionals and researchers to search for and access imaging data based on various filters.
+This proposal outlines a project to develop a Medical Imaging Query Application, which will enhance the exploration, retrieval, and viewing of medical imaging datasets, specifically focusing on NIfTI (.nii) and DICOM formats. These formats are the primary standards for medical imaging, used extensively in healthcare for storage and sharing. The application will provide a user-friendly, web-based platform for researchers, dataset curators, and potentially clinicians to query imaging data and view results directly within the interface. By enabling efficient and secure access to medical imaging data, the application will facilitate improved data analysis, accessibility, and curation for healthcare research and potentially clinical use.
 
 ### Outline
 
@@ -53,20 +53,27 @@ The concept for this project arose from the growing demand within the healthcare
 
 > What functions will the project provide? Who will the users be?
 
-The Medical Imaging Query Application will offer the following core functions:
+Our application will offer the following core functions:
+
+- Metadata Extraction and Visualization: Extraction of dataset statistics, such as number of images, resolution ranges, and scan demographics, with visualizations presented directly within the application.
+
+- Entity Extraction: Extraction of clinical entities from text-based reports associated with images, with visual overlays on image panels.
 
 - Search and Filtering Capabilities: An advanced search form that enables users to filter medical imaging datasets, including patient information, scan parameters, and more.
 
 - Image Viewing: Integrated image viewer that allows users to view NIfTI and DICOM images within the application, eliminating the need for external viewers.
 
-- Accessibility: Enable dataset queries through both API and web interfaces, allowing users to access and query medical imaging data without the need to download the entire dataset.
+- Accessibility: Facilitate dataset queries through both API and web interfaces, allowing users to access and interact with medical imaging data without needing to download the entire dataset.
 
-- Data Analysis: Users can retrieve information about that dataset that are relevant for data analysis, such as number of images, resolution ranges, type of labels, type of classes per type of labels. The application will also enable web form and report generation based on the dataset.
+- Data Analysis: Enable users to retrieve dataset information relevant to data analysis, such as the number of images, resolution ranges, types of labels, and class types per label. Additionally, support web forms and report generation based on the dataset. 
+
+- Data Quality Assessment: Provide tools to assess data quality, such as querying for duplicates using similarity metrics to ensure dataset accuracy and completeness.
 
 Our target users are:
 
 - Healthcare Professionals: Physicians, radiologists, and other medical staff who need access to imaging data for clinical decision-making.
 - Researchers: Medical researchers and data scientists who require access to imaging data for research and analysis.
+- Dataset Curators: Dataset Curators who manage and validate medical imaging datasets, ensuring quality and completeness.
 - Medical Educators: Educators and students within the medical field who need reference imaging data for learning and training purposes.
 
 ### Justification
@@ -112,10 +119,10 @@ Software Development:
 
 > List the main new things (technologies, languages, tools, etc) that you will have to learn.
 
-- Medical Imaging (Handling imaging data stored in DICOM and NIfTI format)
-- User Testing
-- UI/UX Design of a dataset explorer
-- OHIF Viewer
+- Medical Imaging: Handling DICOM and NIfTI formats, focusing on image processing and metadata extraction.
+- User Testing: Collaborate with domain experts to validate and refine the application’s functionality.
+- UI/UX Design: Design an accessible and intuitive dataset explorer interface for a diverse user base, including clinicians, researchers, and dataset curators.
+- OHIF Viewer Integration: Understanding the OHIF Viewer’s architecture and customizing it to meet application requirements.
 
 ### Breakdown of work
 
