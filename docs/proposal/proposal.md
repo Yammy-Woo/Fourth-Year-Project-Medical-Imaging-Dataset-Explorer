@@ -136,7 +136,20 @@ Software Development:
 
 > *Student 1 should complete this section.*
 
+- Use of NER tool to extract entities
+- User testing
+- Find suitable medical datasets/API’s to base queries on
+- User registration
+- User annotation (of bound boxes) mapped back to DB
+- User ranking of concepts
+- Extracting quality statistics from DB i.e. image resolution, duplicate images
+
 #### Student 2
 
 > *Student 2 should complete this section.*
 
+- Find suitable medical datasets/API’s to base queries on
+- Form creation and UI based on API (whether that's static or dynamic)
+- Implementing OHIF image viewer
+- Draw bound boxes & annotate
+- Filter down fields within API to simplify form
