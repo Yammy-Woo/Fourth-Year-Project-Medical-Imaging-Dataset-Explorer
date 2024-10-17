@@ -43,6 +43,17 @@ This proposal outlines a project to develop a Medical Imaging Query Application,
 
 The Medical Imaging Query Application is a web-based tool designed to provide seamless access to medical imaging datasets through an intuitive search interface. Users can filter and search for imaging data by specific criteria, such as patient demographics, scan type, date, or imaging modality. Additionally, the application offers data analysis features, allowing users to retrieve relevant information about the dataset, including the number of images, resolution ranges, and labeling details, as well as enabling web form and report generation. Users can also view retrieved medical images directly within the application, alongside associated metadata, and it supports both NIfTI and DICOM formats for broad compatibility with medical standards.
 
+![Image](./images/ir.png)
+
+The goal of the project is to make efficient searching of medical imaging databases. We want to achieve this by combining 3 tools.
+
+- Form querying, instead of researchers manually searching through each image or only being able to refine their search using one attribute, we will provide a form they can query with. This form will have many fields that can be filled in order to narrow down what specifically the researcher is looking for. This form is based on API attributes from the Image database as well as combining key words from entity search.
+
+- Entity recognition, we will use Named Entity Recognition (NER tool) to identify possible relevant entities associated with the image, whether that be by searching in an attached medical report or descriptions within the Dicom image. We then save associated entities to our Entity database for future querying.
+
+- Entity ranking, when the user is presented with relevant keywords based on image retrieval, they will be prompted to rank them. This ranking is based on their clinical skills where they will deem the entity "very relevant",  "relevant" or "exclude/non-relevant". This ranking will then be sent back to the Entity Database so future queries to that image can be more relevant for future users.
+
+
 ### Background
 
 > Where did the ideas come from?
