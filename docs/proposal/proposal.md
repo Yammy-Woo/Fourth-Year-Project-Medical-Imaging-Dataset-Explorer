@@ -116,7 +116,8 @@ How: By providing a web-based platform, the application will make it possible fo
 RAG and VisualLLM:
 - LLaVA-Med
 - Ollama
-- Chatbot:
+
+Chatbot:
 - GPT models
 
 
