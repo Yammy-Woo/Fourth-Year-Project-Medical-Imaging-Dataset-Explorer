@@ -35,24 +35,27 @@
 
 > Describe the general area covered by the project.
 
-This proposal outlines a project to develop a Medical Imaging Query Application, which will enhance the exploration, retrieval, and viewing of medical imaging datasets, specifically focusing on NIfTI (.nii) and DICOM formats. These formats are the primary standards for medical imaging, used extensively in healthcare for storage and sharing. The application will provide a user-friendly, web-based platform for researchers, dataset curators, and potentially clinicians to query imaging data and view results directly within the interface. By enabling efficient and secure access to medical imaging data, the application will facilitate improved data analysis, accessibility, and curation for healthcare research and potentially clinical use.
+This proposal outlines a project to develop a Medical Imaging Query Application enhanced by natural language processing (NLP) and VisualLLM, which will enhance the exploration, retrieval, and viewing of medical imaging datasets, specifically focusing on NIfTI (.nii) and DICOM formats. These formats are the primary standards for medical imaging, used extensively in healthcare for storage and sharing. The application will provide a user-friendly, web-based platform for researchers, dataset curators, and potentially clinicians to query imaging data and view results directly within the interface. By enabling efficient and secure access to medical imaging data, the application will facilitate improved data analysis, accessibility, and curation for healthcare research and potentially clinical use.
 
 ### Outline
 
 > Outline the proposed project.
 
-The Medical Imaging Query Application is a web-based tool designed to provide seamless access to medical imaging datasets through an intuitive search interface. Users can filter and search for imaging data by specific criteria, such as patient demographics, scan type, date, or imaging modality. Additionally, the application offers data analysis features, allowing users to retrieve relevant information about the dataset, including the number of images, resolution ranges, and labeling details, as well as enabling web form and report generation. Users can also view retrieved medical images directly within the application, alongside associated metadata, and it supports both NIfTI and DICOM formats for broad compatibility with medical standards.
+The Medical Imaging Query Application is a web-based tool designed to provide seamless access to medical imaging datasets through an intuitive search interface. We aim to create a query field where a user can input “find me an X-Ray of a second degree clavicle fracture”, and our LLM will process this natural language query to find the relevant images and reports. The user can then ask further questions on the returned data using the LLM to analyse and interpret the data. Users can filter and search for imaging data by specific criteria, such as patient demographics, scan type, date, or imaging modality. Additionally, the application will use RAG(Retrieval augmented generation) using Ollama in order to perform query interpretation and translate this to DICOM format in order to query the medical image database. LLaVA-med (a LLM) can see patterns in images clinicians may not have diagnosed before, and we can use this information to enrich returned reports. When the LLM returns an image/report to the user, they can ask further questions/ ask for summarise the report.
+The goal of the project is to make efficient searching of medical imaging databases. We want to achieve this by combining 2 tools.
+1. LLM, We aim to combine 2 models to support our system. GPT-4 will handle user queries and answer questions using natural language processing (NLP), on a returned image/report. We will use LLaVA-med to enrich our reports; it performs the primary multimodal inference on images and metadata, augmented by GPT-4 to improve the quality and interpretability of responses.
+2. Retrieval-Augmented Generation(RAG), we will use Ollama as it allows a unified API for inference and would abstract a lot of unnecessary inference related code. The RAG tool allows us to bridge together our technologies(OHIF viewer), Orthanc (the DICOM server), and LLAVA-med (the inference engine). Ollama goes beyond semantic matching, it looks to understand the context/goal of the query in order to provide accurate results.
 
-![Image](./images/ir.png)
 
-The goal of the project is to make efficient searching of medical imaging databases. We want to achieve this by combining 3 tools.
 
-- Form querying, instead of researchers manually searching through each image or only being able to refine their search using one attribute, we will provide a form they can query with. This form will have many fields that can be filled in order to narrow down what specifically the researcher is looking for. This form is based on API attributes from the Image database as well as combining key words from entity search.
+Testing the models efficiency: 
+There are benchmark datasets we can test our model against benchmark datasets such as PathVQA and VQA-RAD. We will test our LLaVa med model against this retrieving; BLEU and ROUGE Scores, Image Retrieval Precision and Exact Match Accuracy. Both these bench mark datasets have Question Answer pairs and ground truths that we can test our model against.
 
-- Entity recognition, we will use Named Entity Recognition (NER tool) to identify possible relevant entities associated with the image, whether that be by searching in an attached medical report or descriptions within the Dicom image. We then save associated entities to our Entity database for future querying.
+The dicom images and associated image datasets we may base our model on:
 
-- Entity ranking, when the user is presented with relevant keywords based on image retrieval, they will be prompted to rank them. This ranking is based on their clinical skills where they will deem the entity "very relevant",  "relevant" or "exclude/non-relevant". This ranking will then be sent back to the Entity Database so future queries to that image can be more relevant for future users.
-
+[The Cancer Imaging Archive](https://www.cancerimagingarchive.net/)
+[radRounds Radiology Network](https://radrounds.com/radiology-news/list-of-open-access-medical-imaging-datasets/)
+[Physio net](https://physionet.org/content/mimic-cxr/2.1.0/)
 
 ### Background
 
@@ -62,11 +65,12 @@ The concept for this project arose from the growing demand within the healthcare
 
 ### Achievements
 
-> What functions will the project provide? Who will the users be?
+- What functions will the project provide? Who will the users be?
 
 Our application will offer the following core functions:
+- Text-to-Image Query via NLP: Integrate natural language processing (NLP) to enable users to search and explore imaging datasets through a conversational chatbot interface. Users can ask intuitive questions like, "Show me MRI scans for patients with lung issues," and receive relevant images directly within the application.
 
-- Metadata Extraction and Visualization: Extraction of dataset statistics, such as number of images, resolution ranges, and scan demographics, with visualizations presented directly within the application.
+- RAG-Assisted Visual Question-Answering: Implement a chatbot powered by Retrieval-Augmented Generation (RAG) and visual language models for answering complex, image-based medical questions. Users can ask questions like, "What abnormalities are present in this X-ray?" and the system will analyze the image, leverage dataset insights, and return detailed, contextually relevant responses..
 
 - Entity Extraction: Extraction of clinical entities from text-based reports associated with images, with visual overlays on image panels.
 
@@ -76,16 +80,13 @@ Our application will offer the following core functions:
 
 - Accessibility: Facilitate dataset queries through both API and web interfaces, allowing users to access and interact with medical imaging data without needing to download the entire dataset.
 
-- Data Analysis: Enable users to retrieve dataset information relevant to data analysis, such as the number of images, resolution ranges, types of labels, and class types per label. Additionally, support web forms and report generation based on the dataset. 
-
-- Data Quality Assessment: Provide tools to assess data quality, such as querying for duplicates using similarity metrics to ensure dataset accuracy and completeness.
+- Data Analysis: Enable users to retrieve dataset information relevant to data analysis, such as the number of images, resolution ranges, types of labels, and class types per label. Additionally, support web forms and report generation based on the dataset.
 
 Our target users are:
-
 - Healthcare Professionals: Physicians, radiologists, and other medical staff who need access to imaging data for clinical decision-making.
 - Researchers: Medical researchers and data scientists who require access to imaging data for research and analysis.
-- Dataset Curators: Dataset Curators who manage and validate medical imaging datasets, ensuring quality and completeness.
 - Medical Educators: Educators and students within the medical field who need reference imaging data for learning and training purposes.
+
 
 ### Justification
 
@@ -112,6 +113,13 @@ How: By providing a web-based platform, the application will make it possible fo
 
 > Describe the compiler, database, web server, etc., and any other software tools you plan to use.
 
+RAG and VisualLLM:
+- LLaVA-Med
+- Ollama
+- Chatbot:
+- GPT models
+
+
 Medical Imaging:
 - OHIF Viewer
 
@@ -129,7 +137,10 @@ Software Development:
 ### Learning Challenges
 
 > List the main new things (technologies, languages, tools, etc) that you will have to learn.
-
+- VisualLLM Integration: Set up a RAG pipeline using Ollama to blend VisualLLM’s inference with database retrieval for complex 
+  questions. Key tasks include preprocessing images and metadata for compatibility with VisualLLM, engineering prompts for effective responses, and formatting outputs for the OHIF viewer.
+- Integrating Dataset Queries with GPT Models: Directly importing or linking a dataset to GPT models (like GPT-4) for querying 
+  isn’t currently possible, so we need to build a RAG pipeline to retrieve the relevant data chunks from the dataset and feeds these into the GPT model.
 - Medical Imaging: Handling DICOM and NIfTI formats, focusing on image processing and metadata extraction.
 - User Testing: Collaborate with domain experts to validate and refine the application’s functionality.
 - UI/UX Design: Design an accessible and intuitive dataset explorer interface for a diverse user base, including clinicians, researchers, and dataset curators.
@@ -153,7 +164,7 @@ Software Development:
 - User registration
 - User annotation (of bound boxes) mapped back to DB
 - User ranking of concepts
-- Extracting quality statistics from DB i.e. image resolution, duplicate images
+- VisualLLM Integration
 
 #### Student 2
 
@@ -164,3 +175,4 @@ Software Development:
 - Implementing OHIF image viewer
 - Draw bound boxes & annotate
 - Filter down fields within API to simplify form
+- Dataset Querying Chatbot Integration
