@@ -1,0 +1,13 @@
+body {
+  padding: 0;
+}
+
+#dataset {
+  width: 100%;
+  padding: 10px 30px;
+}
+
+td {
+  max-width: 300px;
+  padding: 20px 20px;
+}
