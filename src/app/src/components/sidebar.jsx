@@ -7,6 +7,7 @@ function Sidebar({ type, attributes }) {
     const filters = () => {
         if (type === "collections") {
             console.log(attributes);
+            for (attribute)
             return
         }
     }

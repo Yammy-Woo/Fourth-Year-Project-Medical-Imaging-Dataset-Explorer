@@ -1,6 +1,3 @@
-[submodule "src/ohif"]
-	path = src/ohif
-	url = https://github.com/Project-MONAI/MONAILabel.git
-[submodule "src/Viewers"]
-	path = src/Viewers
-	url = https://github.com/OHIF/Viewers.git
+[submodule "src/OHIF"]
+	path = src/OHIF
+	url = https://github.com/wooh2/OHIF.git
