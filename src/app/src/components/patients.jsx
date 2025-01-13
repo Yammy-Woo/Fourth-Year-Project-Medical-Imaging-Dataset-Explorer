@@ -21,7 +21,7 @@ function Patients() {
     
     if (dataset == null) {
         return (
-            <img src="/loading.gif" alt="Loading"/>
+            <img id="loading" src="/loading.gif" alt="Loading"/>
         )
     }
     else {

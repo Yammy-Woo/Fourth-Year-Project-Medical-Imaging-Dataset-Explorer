@@ -16,16 +16,23 @@ def patients(request, collection):
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=500)
 
-def series(request, collection = "", patientId = "", studyUid = "", seriesUid = "", modality = "", bodyPart = ""):
+def series(request, collection = "", modality = "", bodyPart = ""):
     try:
-        series = getSeries(collection, patientId, studyUid, seriesUid, modality, bodyPart)
+        series = getSeries(collection, modality, bodyPart)
         return JsonResponse({"series": series})
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=500)
 
-def seriesMetadata(request, seriesUid = ""):
+def seriesByPatient(request, patientId = ""):
     try:
-        seriesMetadata = getSeriesMetadata(seriesUid)
-        return JsonResponse({"seriesMetadata": seriesMetadata})
+        series = getSeriesByPatient(patientId)
+        return JsonResponse({"series": series})
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
+
+def seriesByStudy(request, studyUid = ""):
+    try:
+        series = getSeriesByStudy(studyUid)
+        return JsonResponse({"series": series})
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=500)

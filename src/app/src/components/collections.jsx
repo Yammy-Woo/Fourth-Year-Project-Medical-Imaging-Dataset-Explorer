@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Table from 'react-bootstrap/Table';
+import Sidebar from './sidebar';
 
 function Collections() {
     const [dataset, setDataset] = useState(null);
@@ -16,13 +17,14 @@ function Collections() {
     
     if (dataset == null) {
         return (
-            <img src="/loading.gif" alt="Loading"/>
+            <img id="loading" src="/loading.gif" alt="Loading"/>
         )
     }
     else {
         return (
-            <>
-                <Table striped bordered hover>
+            <div id="collections">
+                <Sidebar type={"collections"} attributes={dataset}/>
+                <Table className="react-table" striped bordered hover>
                 <thead>
                     <tr>
                     <th>Collection ID</th>
@@ -38,20 +40,17 @@ function Collections() {
                     {Array.isArray(dataset) && dataset.map((item, index) => (
                         <tr key={index}>
                             <td>{item.id}</td>
-                            <td>{item.title.rendered}</td>
+                            <td><Link to={`/${item.slug}/series`} state={{ collection: item }} className="link">{item.title.rendered}</Link></td>
                             <td>{item.subjects}</td>
                             <td>{item.data_types.join(", ")}</td>
                             <td>{item.cancer_locations.join(", ")}</td>
                             <td>{item.cancer_types.join(", ")}</td>
                             <td>{item.modified}</td>
-                            <td>
-                                <Link to={`/${item.slug}/series`}>View Dataset</Link>
-                            </td>
                         </tr>
                     ))}
                 </tbody>
                 </Table>
-            </>
+            </div>
         );
     }
 }

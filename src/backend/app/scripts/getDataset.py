@@ -24,14 +24,18 @@ def getCollections():
 def getPatients(collection):
   return nbia.getPatient(collection = collection, format = "json")
 
-def getSeries(collection = "", patientId = "", studyUid = "", seriesUid = "", modality = "", bodyPart = ""):
+def getSeries(collection = "", modality = "", bodyPart = ""):
   return nbia.getSeries(collection = collection, 
-                        patientId = patientId, 
-                        studyUid = studyUid, 
-                        seriesUid = seriesUid, 
                         modality = modality, 
                         bodyPart = bodyPart, 
                         format = "json")
 
-def getSeriesMetadata(seriesUid):
-  return nbia.getSeriesMetadata(seriesUid=seriesUid)
+def getSeriesByPatient(collection = "", patientId = ""):
+  return nbia.getSeries(collection = collection, 
+                        patientId = patientId, 
+                        format = "json")
+
+def getSeriesByStudy(collection = "", studyUid = ""):
+  return nbia.getSeries(collection = collection, 
+                        studyUid = studyUid,
+                        format = "json")

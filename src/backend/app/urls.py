@@ -10,6 +10,7 @@ urlpatterns = [
     path('collections/', collections, name='collections'),
     path('<collection>/patients/', patients, name='patients'),
     path('<collection>/series/', series, name='series'),
-    path('<collection>/<patientId>/<studyUid>/<seriesUid>/<modality>/<bodyPart>/series/', series, name='series'),
-    path('series/<seriesUid>/', seriesMetadata, name='seriesMetadata'),
+    path('<collection>/<modality>/<bodyPart>/series/', series, name='series'),
+    path('<collection>/<patientId>/series/', seriesByPatient, name='seriesByPatient'),
+    path('<collection>/<studyUid>/series/', seriesByStudy, name='seriesByStudy'),
 ]

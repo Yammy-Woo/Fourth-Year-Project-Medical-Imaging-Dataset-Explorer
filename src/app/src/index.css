@@ -1,13 +1,121 @@
+html {
+  overflow: auto;
+  height: auto;
+}
+
 body {
-  padding: 0;
-}
-
-#dataset {
   width: 100%;
-  padding: 10px 30px;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #264248;
 }
 
-td {
-  max-width: 300px;
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  max-width: 250px;
   padding: 20px 20px;
+  color: #264248;
+  border: 1px solid #569F81;
+}
+
+.link {
+  color: #008E7B;
+  font-weight: bold;
+}
+
+#loading {
+  margin: 100px auto;
+  display: block;
+}
+
+#App{
+  height: 100%;
+  position: relative;
+}
+
+#Content {
+  width: 100%;
+  height: 100%;
+  margin: 0px;
+  padding: 0;
+  position: relative;
+  z-index: 0;
+}
+
+#sidebar {
+  width: 300px;
+  height: 100%;
+  padding-top: 20px;
+  padding-left: 20px;
+  position: fixed;
+  overflow-y: auto;
+  background-color: #AEDCD5;
+  z-index: 2;
+}
+
+.react-table {
+  margin-top: 30px;
+  margin-bottom: 30px;
+  position: relative;
+  left: 370px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+#collections {
+  width: 100%;
+  max-height: 100%;
+  margin-bottom: 20px;
+  position: relative;
+  overflow-y: auto;
+}
+
+#collection {
+  width: 100%;
+  max-height: 100%;
+  position: fixed;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#collection h1 {
+  margin-top: 30px;
+  left: 370px;
+  position: relative;
+}
+
+#collection-summary {
+  width: 70%;
+  max-height: 250px;
+  margin-bottom: 30px;
+  padding: 10px 30px 30px 30px;
+  left: 370px;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-color: #96C6B2 #E0E5C9;
+  background-color: #E0E5C9;
+}
+
+#collection-summary ::-webkit-scrollbar-track {
+  background: #E0E5C9;
+}
+
+#collection-summary ::-webkit-scrollbar-thumb {
+  background: #96C6B2;
+}
+
+#collection-summary ::-webkit-scrollbar-thumb:hover {
+  background: #264248;
+}
+
+#collection-summary td{
+  padding: 0px 10px;
 }
