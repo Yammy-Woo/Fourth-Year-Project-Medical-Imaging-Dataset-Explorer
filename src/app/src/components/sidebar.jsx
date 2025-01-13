@@ -4,10 +4,23 @@ import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 
 function Sidebar({ type, attributes }) {
+    const choices = {};
     const filters = () => {
         if (type === "collections") {
             console.log(attributes);
-            for (attribute)
+            ["data_types", "cancer_locations", "cancer_types"].map((attribute) => {
+                choices[attribute] = new Set();
+                for (var item in attributes) {
+                    if (Array.isArray(item)) {
+                        for (var i of item) {
+                            choices[attribute].add(i);
+                        }
+                    }
+                    else if (typeof attribute === 'string' || attribute instanceof String) {
+
+                    }
+                }
+            })
             return
         }
     }
