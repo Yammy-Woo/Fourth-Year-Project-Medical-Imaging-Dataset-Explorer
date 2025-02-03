@@ -15,13 +15,21 @@ function Patients() {
                 setDataset(data.patients);
                 console.log(data.patients)
             })
-            .catch((error) => console.error("Error fetching data:", error));
+            .catch((error) => {
+                console.error("Error fetching data:", error);
+                setDataset([]);
+            });
         }
       }, []);
     
     if (dataset == null) {
         return (
             <img id="loading" src="/loading.gif" alt="Loading"/>
+        )
+    }
+    else if (dataset == []) {
+        return (
+            <p>There is no item in this collection.</p>
         )
     }
     else {

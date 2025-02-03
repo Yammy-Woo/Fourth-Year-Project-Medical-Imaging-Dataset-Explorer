@@ -24,32 +24,34 @@ function Collections() {
         return (
             <div id="collections">
                 <Sidebar type={"collections"} attributes={dataset}/>
-                <Table className="react-table" striped bordered hover>
-                <thead>
-                    <tr>
-                    <th>Collection ID</th>
-                    <th>Title</th>
-                    <th>Subjects</th>
-                    <th>Data Types</th>
-                    <th>Cancer Locations</th>
-                    <th>Cancer Types</th>
-                    <th>Modified</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {Array.isArray(dataset) && dataset.map((item, index) => (
-                        <tr key={index}>
-                            <td>{item.id}</td>
-                            <td><Link to={`/${item.slug}/series`} state={{ collection: item }} className="link">{item.title.rendered}</Link></td>
-                            <td>{item.subjects}</td>
-                            <td>{item.data_types.join(", ")}</td>
-                            <td>{item.cancer_locations.join(", ")}</td>
-                            <td>{item.cancer_types.join(", ")}</td>
-                            <td>{item.modified}</td>
+                <div className="content">
+                    <Table className="react-table" striped bordered hover>
+                    <thead>
+                        <tr>
+                        <th>Collection ID</th>
+                        <th>Title</th>
+                        <th>Subjects</th>
+                        <th>Data Types</th>
+                        <th>Cancer Locations</th>
+                        <th>Cancer Types</th>
+                        <th>Modified</th>
                         </tr>
-                    ))}
-                </tbody>
-                </Table>
+                    </thead>
+                    <tbody>
+                        {Array.isArray(dataset) && dataset.map((item, index) => (
+                            <tr key={index}>
+                                <td>{item.id}</td>
+                                <td><Link to={`/${item.slug}/series`} state={{ collection: item }} className="link">{item.title.rendered}</Link></td>
+                                <td>{item.subjects}</td>
+                                <td>{item.data_types.join(", ")}</td>
+                                <td>{item.cancer_locations.join(", ")}</td>
+                                <td>{item.cancer_types.join(", ")}</td>
+                                <td>{item.modified}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                    </Table>
+                </div>
             </div>
         );
     }

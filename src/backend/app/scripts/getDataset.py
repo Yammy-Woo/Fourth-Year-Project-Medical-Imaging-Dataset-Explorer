@@ -25,6 +25,7 @@ def getPatients(collection):
   return nbia.getPatient(collection = collection, format = "json")
 
 def getSeries(collection = "", modality = "", bodyPart = ""):
+  print(collection)
   return nbia.getSeries(collection = collection, 
                         modality = modality, 
                         bodyPart = bodyPart, 
