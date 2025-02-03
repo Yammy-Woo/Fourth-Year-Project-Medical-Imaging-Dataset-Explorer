@@ -74,6 +74,10 @@ th, td {
   overflow-y: auto;
 }
 
+.react-table td {
+  max-width: fit-content;
+}
+
 #collections {
   width: 100%;
   max-height: 100%;

@@ -19,9 +19,7 @@ function Collection() {
             .then((data) => {
                 setDataset(data.series);
                 console.log(data.series);
-                if (data.series == null) {
-                    setDataset([]);
-                }
+                if (data.series == null) { setDataset([]); }
             })
             .catch((error) => {
                 console.error("Error fetching data:", error);
@@ -42,7 +40,7 @@ function Collection() {
                 <div className="content">
                     <h1>{collection.slug}</h1>
                     <div id="collection-summary" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(collection.collection_summary) }} />
-                    <h3>Number of items: {dataset.length}</h3>
+                    <h3>Number of series: {dataset.length}</h3>
                     <Table className="react-table" striped bordered hover>
                     <thead>
                         <tr>

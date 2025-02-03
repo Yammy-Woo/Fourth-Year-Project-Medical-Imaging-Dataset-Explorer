@@ -19,6 +19,7 @@ if 'google.colab' in sys.modules:
 def getCollections():
   response = requests.get("https://cancerimagingarchive.net/api/v1/collections")
   print(response)
+  # nbia.getCollections()
   return response.json()
 
 def getPatients(collection):

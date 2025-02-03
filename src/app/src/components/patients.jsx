@@ -27,11 +27,6 @@ function Patients() {
             <img id="loading" src="/loading.gif" alt="Loading"/>
         )
     }
-    else if (dataset == []) {
-        return (
-            <p>There is no item in this collection.</p>
-        )
-    }
     else {
         return (
             <Table striped bordered hover>
