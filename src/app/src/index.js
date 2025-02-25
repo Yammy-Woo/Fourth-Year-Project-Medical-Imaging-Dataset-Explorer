@@ -14,11 +14,8 @@ export default function App() {
       <div id="Content">
         <BrowserRouter>
           <Routes>
-            <Route index element={<Collections />}></Route>
-            <Route path="/collections" element={<Collections />}></Route>
-            <Route path="/:collection/patients" element={<Patients />}></Route>
-            <Route path="/:collection/series" element={<Collection />}></Route>
-            <Route path="/series/:seriesUid" element={<Series />}></Route>
+            <Route index element={<Series />}></Route>
+            <Route path="/series" element={<Series />}></Route>
           </Routes>
         </BrowserRouter>
       </div>
