@@ -1,30 +1,30 @@
-# CA400 template repo
+You need to clone or pull the OHIF submodule to access the files in the folder:  
+https://github.com/wooh2/OHIF.git
 
-This is a template for CA400 projects.
+* How to pull a git submodule: https://gist.github.com/gitaarik/8735255
 
-## 1. Create your repo
+To run the app, follow the instructions here to run the frontend:
+https://docs.ohif.org/configuration/dataSources/dicom-web
 
-One person from your project team should fork this repo, then add other teammates as project members on GitLab.
+```
+# Runs orthanc so long as window remains open
+yarn run orthanc:up
 
-## 2. Name your repo appropriately
+# If you haven't already, enable yarn workspaces
+yarn config set workspaces-experimental true
 
-The name of your project must be of the form `2024-ca400-XXXXXXX`, where "`XXXXXXX`"
-should be replaced with your usernames (e.g. `2024-ca400-sblott-pclarke`).
-**Note** that the year should be set as appropriate to your year of study. For example, in the
-2022/2023 academic year this would change to '2023-ca400-sblott-pclarke'), 
-in the 2023/2024 academic year this would change to '2024-ca400-sblott-pclarke'), etc. 
+# Restore dependencies
+yarn install
 
-It is the *name of your repo* which matters (not the name of your project).
+# Run our dev command, but with the local orthanc config
+yarn run dev:orthanc
 
-You can change the name of your repo on GitLab under:
+```
 
-- Settings / General / Advanced / Change path
+Run the backend to access the ChatBot. Be careful when testing since each request cost a little money.
 
-It looks like this:
-
-![change-repo-path](./res/repo-change-path.png "Change repo path.")
-
-You should replace all of this file with a README describing your own project.
-
-## Additional resources
-
+The scripts of the chatbot are:
+- src/OHIF/platform/ui/src/components/ChatBot/ChatBot.tsx
+- src/backend/app/scripts/callGPT.py
+- src/OHIF/platform/ui/src/tailwind.css
+- src/backend/app/scripts/instruction.txt
