@@ -1,6 +1,20 @@
 # views.py
 from django.http import JsonResponse
 from .scripts.getDataset import *
+from .scripts.callGPT import *
+
+def getAssistant(request):
+    return JsonResponse({"assistant": createAssistant()})
+
+def getThread(request):
+    return JsonResponse({"thread": createThread()})
+
+def callGPT(request):
+    assistant = request.headers.get("Assistant", "")
+    thread = request.headers.get("Thread", "")
+    message = request.headers.get("User-message", "No message provided")
+    reply = chat(assistant, thread, message)
+    return JsonResponse({"reply": reply})
 
 def collections(request):
     try:
