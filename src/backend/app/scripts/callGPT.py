@@ -1,4 +1,4 @@
-import requests
+import requests, json
 from django.http import JsonResponse
 from openai import OpenAI
 from typing_extensions import override
@@ -11,13 +11,33 @@ with open("./app/scripts/instruction.txt", "r") as f:
     instructions = f.read()
 
 def createAssistant():
+    #vector_store = uploadDataset()
     assistant = client.beta.assistants.create(
         name="DatasetExplorer",
         instructions=instructions,
-        tools=[{ "type": "code_interpreter" }],
+        tools=[{ "type": "file_search" }],
+        #tool_resources={"file_search": {"vector_store_ids": [vector_store.id]}},
         model="gpt-4o",
     )
+
     return assistant.id
+
+def uploadDataset():
+    data = requests.get('http://localhost:8042/studies')
+    with open("dataset.json", "w") as f:
+        json.dump(data.json(), f)
+
+    vector_store = client.beta.vector_stores.create(name="Dataset")
+    file = client.files.create(
+        file=open("dataset.json", "rb"),
+        purpose="vision"
+    )
+    file_paths = ["dataset.json"]
+    file_streams = [open(path, "rb") for path in file_paths]
+    client.beta.vector_stores.file_batches.upload_and_poll(
+        vector_store_id=vector_store.id, files=file_streams
+    )
+    return vector_store
 
 def createThread():
     return client.beta.threads.create().id
