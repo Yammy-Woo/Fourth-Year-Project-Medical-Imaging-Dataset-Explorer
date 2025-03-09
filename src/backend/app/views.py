@@ -11,8 +11,8 @@ def getThread(request):
     return JsonResponse({"thread": createThread()})
 
 def callGPT(request):
-    assistant = Assistant.objects.all().values()[1]['assistantID']
     thread = request.headers.get("Thread", "")
+    assistant = request.headers.get("Assistant", "")
     message = request.headers.get("User-message", "No message provided")
     reply = chat(assistant, thread, message)
     return JsonResponse({"reply": reply})
