@@ -6,15 +6,29 @@ def filter(type, field = "", target = ""):
     if (type == "study"): type = "studies"
     elif (type == "patient"): type = "patients"
 
-    with open(type + ".json") as f:
+    if type == "patient":
+        filename = '/mnt/data/file-YMspWBieQmtGrvCcbvhtZc'  # patients.json
+    elif type == "study":
+        filename = '/mnt/data/file-UW6P6wsPGnwMvrpqMREMsG'  # studies.json
+    elif type == "series":
+        filename = '/mnt/data/file-7DBdRDpycnBUdPeho3pLcK'  # series.json
+    elif type == "instances":
+        filename = '/mnt/data/file-HLSmkg7K7n5EYuGs8rqsSL'  # instances.json
+    else:
+        return
+
+    with open(filename) as f:
         data = json.load(f)
 
         if (field == ""): return data
 
         if (field == "modality"):
-            filtered = [item for item in data if data[field] == target]
+            if (isinstance(data[field], list)):
+                filtered = [item for item in data.values() if target in data[field]]
+            else:
+                filtered = [item for item in data.values() if data[field] == target]
         else:
-            filtered = [item for item in data if fuzz.ratio(data[field], target) >= 50]
+            filtered = [item for item in data.values() if fuzz.ratio(data[field], target) >= 50]
         return filtered
 
 def count(type, field = "", target = ""):
