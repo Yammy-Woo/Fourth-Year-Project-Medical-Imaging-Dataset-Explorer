@@ -4,7 +4,8 @@ import json
 def uploadDataset():
     dataset = {}
     
-    for type in ["patients", "studies", "series", "instances"]:
+    # for type in ["patients", "instances", "studies", "series"]:
+    for type in ["studies", "series"]:
       resources = {}
       ids = requests.get('http://localhost:8042/' + type)
 
@@ -18,18 +19,26 @@ def uploadDataset():
             case "series":
                 item = formatSeries(data)
                 if item["study"] in dataset["studies"]:
-                    dataset["studies"][item["study"]]["modality"].add(item["modality"])
+                    study = dataset["studies"][item["study"]]
+                    if item["modality"] not in study["modality"]:
+                        dataset["studies"][item["study"]]["modality"].append(item["modality"])
+                    if item["bodypart"] not in study["bodypart"]:
+                        dataset["studies"][item["study"]]["bodypart"].append(item["bodypart"])
+
             case "instances":
                 item = formatInstances(data)
             case _:
                 return
                   
           resources[id] = item
+
       dataset[type] = resources
+      print(type, "completed!")
     
     for type in dataset:
         with open(type + ".json", "w") as f:
             json.dump(dataset[type], f)
+            print(type, "downloaded!")
     
 def formatPatients(data):
     patient = {}
@@ -46,7 +55,8 @@ def formatStudies(data):
     study["id"] = data["ID"]
     study["instance_uid"] = data["MainDicomTags"]["StudyInstanceUID"]
     study["date"] = data["MainDicomTags"]["StudyDate"]
-    study["modality"] = set()
+    study["modality"] = []
+    study["bodypart"] = []
     study["description"] = data["MainDicomTags"]["StudyDescription"].lower()
     study["patient"] = data["ParentPatient"]
     study["series"] = data["Series"]

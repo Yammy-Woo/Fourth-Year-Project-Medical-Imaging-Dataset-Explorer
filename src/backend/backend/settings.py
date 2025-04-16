@@ -64,6 +64,8 @@ CORS_ALLOW_HEADERS = [
     "Assistant",
     "Thread",
     "User-message",
+    "Username",
+    "Password"
 ]
 
 CORS_ALLOW_METHODS = ["GET", "POST", "PUT", "DELETE", "OPTIONS"]

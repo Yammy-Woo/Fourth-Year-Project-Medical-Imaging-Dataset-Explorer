@@ -1,48 +1,44 @@
 import json
 from fuzzywuzzy import fuzz
 
-def filter(type, field = "", target = ""):
+def filter(type, target = []):
     type = type.lower()
     if (type == "study"): type = "studies"
     elif (type == "patient"): type = "patients"
 
-    if type == "patient":
-        filename = '/mnt/data/file-YMspWBieQmtGrvCcbvhtZc'  # patients.json
-    elif type == "study":
-        filename = '/mnt/data/file-UW6P6wsPGnwMvrpqMREMsG'  # studies.json
-    elif type == "series":
-        filename = '/mnt/data/file-7DBdRDpycnBUdPeho3pLcK'  # series.json
-    elif type == "instances":
-        filename = '/mnt/data/file-HLSmkg7K7n5EYuGs8rqsSL'  # instances.json
+    if type == "patients":
+        filename = '/mnt/data/file-H9AYYKFmurgCUDCBQShE9S'  # patients.json
+    elif type == "studies":
+        filename = '/mnt/data/file-KS1oWbmJTviYBckFnE6Cdo'  # studies.json
     else:
         return
-
+    
     with open(filename) as f:
         data = json.load(f)
+        
+        for field in target:
 
-        if (field == ""): return data
+            if (field == ""): return data
 
-        if (field == "modality"):
-            if (isinstance(data[field], list)):
-                filtered = [item for item in data.values() if target in data[field]]
+            if (field == "modality"):
+                data = [item for item in data.values() if isinstance(item[field], list) and target[field] in item[field]]
+            elif (field == "year"):
+                data = [item for item in data.values() if item[field].startswith(target[field])]
+            elif (field == "month"):
+                data = [item for item in data.values() if item[field][2:4] == target[field]]
+            elif (field == "day"):
+                data = [item for item in data.values() if item[field][6:] == target[field]]
+            elif (field == "description"):
+                filtered = []
+                for item in data:
+                    for word in item[field].split():
+                        if fuzz.ratio(word, target[field]) >= 70:
+                            filtered.append(item)
+                            break
+                data = filtered
             else:
-                filtered = [item for item in data.values() if data[field] == target]
-        else:
-            filtered = [item for item in data.values() if fuzz.ratio(data[field], target) >= 50]
-        return filtered
+                data = [item for item in data if item[field] == target[field]]
+            return data
 
-def count(type, field = "", target = ""):
-    return len(filter(type, field, target))
-
-def main():
-    info = {}
-    info["Number of studies"] = count("study")
-    info["Number of patients"] = count("patients")
-    info["Number of series"] = count("series")
-    info["Number of instances"] = count("instances")
-
-    with open("datasetInfo.json", "w") as f:
-        json.dump(info, f)
-
-if (__name__ == "__main__"):
-    main()
+def count(type, target):
+    return len(filter(type, target))
