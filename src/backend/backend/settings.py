@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-j7-(e^w)^dg3(fp+wyh9*omma)&zsk73!1c-m0g#&you*&0#22
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '134.209.202.123']
 
 # Application definition
 
@@ -53,8 +53,9 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",  
-    "http://127.0.0.1:3000"
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://134.209.202.123:8043"
 ]
 
 CORS_ALLOW_HEADERS = [
