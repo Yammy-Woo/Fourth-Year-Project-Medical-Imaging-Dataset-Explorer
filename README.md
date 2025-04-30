@@ -1,5 +1,3 @@
-You need to clone or pull the OHIF submodule to access the files in the folder:  
-https://github.com/wooh2/OHIF.git
 
 * How to pull a git submodule: https://gist.github.com/gitaarik/8735255
 
@@ -27,4 +25,5 @@ The scripts of the chatbot are:
 - src/OHIF/platform/ui/src/components/ChatBot/ChatBot.tsx
 - src/backend/app/scripts/callGPT.py
 - src/OHIF/platform/ui/src/tailwind.css
-- src/backend/app/scripts/instruction.txt
+- src/backend/app/scripts/ins
+# medExploror
