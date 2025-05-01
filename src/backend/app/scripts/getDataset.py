@@ -7,10 +7,10 @@ def uploadDataset():
     # for type in ["patients", "instances", "studies", "series"]:
     for type in ["studies", "series"]:
       resources = {}
-      ids = requests.get('http://134.209.202.123:8043/' + type)
+      ids = requests.get('http://http://167.99.43.179/:8042/' + type)
 
       for id in ids.json():
-          data = requests.get('http://134.209.202.123:8043/' + type + "/" + id).json()
+          data = requests.get('http://http://167.99.43.179/:8042/' + type + "/" + id).json()
           match type:
             case "patients":
                 item = formatPatients(data)
