@@ -1,0 +1,35 @@
+# Stage 1: Build the OHIF viewer
+FROM node:20.18.1-slim as builder
+
+WORKDIR /usr/src/app
+
+# Install dependencies needed for build
+RUN apt-get update && apt-get install -y build-essential python3
+
+# Copy source code
+COPY ./ /usr/src/app/
+
+# Install Node dependencies
+RUN yarn config set workspaces-experimental true
+RUN yarn install
+
+# Set build config
+ENV APP_CONFIG=config/docker-nginx-orthanc.js
+
+# Build the OHIF app
+RUN yarn run build
+
+# Stage 2: Serve via Nginx
+FROM nginx:alpine
+
+# Create Nginx folders
+RUN mkdir -p /var/log/nginx /var/www/html
+
+# Copy built OHIF app from builder stage
+COPY --from=builder /usr/src/app/platform/app/dist /usr/share/nginx/html
+
+# Expose ports
+EXPOSE 80 443
+
+# Run Nginx
+CMD ["nginx", "-g", "daemon off;"]

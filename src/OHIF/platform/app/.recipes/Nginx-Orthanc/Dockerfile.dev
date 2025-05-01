@@ -1,0 +1,29 @@
+FROM node:20.18.1-slim
+
+# Install basic tools
+RUN apt-get update && apt-get install -y build-essential python3
+
+# Set working directory
+WORKDIR /usr/src/app
+
+# Copy the codebase
+COPY ../../ /usr/src/app/
+
+# Enable yarn workspaces
+RUN yarn config set workspaces-experimental true
+
+# Install dependencies
+RUN yarn install
+
+# Set environment variables for development
+ENV NODE_ENV=development
+ENV PROXY_TARGET=http://167.99.43.179:3000/pacs/dicom-web
+ENV PROXY_DOMAIN=http://167.99.43.179:8042/
+ENV PROXY_PATH_REWRITE_FROM=/pacs/dicom-web
+ENV PROXY_PATH_REWRITE_TO=/dicom-web
+ENV APP_CONFIG=config/docker-nginx-orthanc.js
+
+# Expose dev server port
+EXPOSE 3000
+
+CMD ["yarn", "run", "dev:orthanc"]
