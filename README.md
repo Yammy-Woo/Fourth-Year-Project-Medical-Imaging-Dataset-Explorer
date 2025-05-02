@@ -1,3 +1,5 @@
+Access MedExplorer at this url - http://167.99.43.179:3000/
+
 You need to clone or pull the OHIF submodule to access the files in the folder:  
 https://github.com/wooh2/OHIF.git
 
